@@ -127,4 +127,26 @@ $("copy").textContent="کپی متن سفارش";$("result").hidden=false;$("res
 draw();
 </script>
 </body>
+  <style>
+.pic img{display:block;width:100%;height:100px;object-fit:contain}
+.row img{width:56px;height:56px;object-fit:contain;flex:none}
+</style>
+<script>
+const photos={
+"کتری برقی استیل":"kettle.jpg",
+"اسپرسوساز خانگی":"espresso.jpg",
+"مخلوط‌کن پرقدرت":"blender.jpg",
+"قابلمهٔ چدنی":"pot.jpg",
+"تابهٔ نچسب":"pan.jpg",
+"توستر دو خانه":"toaster.jpg"
+};
+document.querySelectorAll(".item").forEach(el=>{
+const name=el.querySelector("h3").textContent;
+if(!photos[name])return;
+const img=new Image();
+img.alt=name;
+img.onload=()=>{el.querySelector(".pic").replaceChildren(img);products[name].icon=img.outerHTML;draw()};
+img.src=photos[name];
+});
+</script>
 </html>
