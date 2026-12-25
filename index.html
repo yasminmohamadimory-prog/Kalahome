@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>کالاهوم | لوازم خانگی و آشپزخانه</title>
+<meta name="description" content="فروشگاه لوازم آشپزخانه و لوازم برقی کوچک کالاهوم">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#10272e;--muted:#5d7077;--deep:#0f3d47;--gold:#e0a458}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+.wrap{max-width:860px;margin:auto;padding-left:16px;padding-right:16px}
+.top{background:radial-gradient(circle at 15% 85%,#1d6573,var(--deep) 60%);color:#fff;border-radius:0 0 36px 36px;padding-block:calc(env(safe-area-inset-top,0px) + 16px) 36px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:800}
+.logo b,h1 b{color:var(--gold)}
+h1{font-size:36px;line-height:1.55;margin:36px 0 8px}
+a.cta{display:inline-block;background:var(--gold);color:#10272e;text-decoration:none;font-weight:800;border-radius:99px;padding:8px 24px}
+h2{margin:32px 0 12px}
+button{font:inherit;font-weight:600;border:0;border-radius:99px;padding:6px 14px;background:var(--deep);color:#fff;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{background:var(--card);color:var(--ink)}
+.chips button.on{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:var(--card);border-radius:22px;padding:10px;display:flex;flex-direction:column;box-shadow:0 8px 24px #10272e14}
+.item[hidden]{display:none}
+.pic{background:linear-gradient(160deg,#f7ead8,#dfeaec);border-radius:16px;padding:14px}
+.pic svg{display:block;width:100%;height:100px;fill:none;stroke:#0f3d47;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+h3{font-size:15px;margin:10px 4px 0}
+.item p{margin:0 4px 10px;color:var(--muted);font-size:14px}
+.item button{margin-top:auto}
+.why{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.why div{border:1px solid #c5d3d6;border-radius:18px;padding:12px 16px}
+footer{color:var(--muted);font-size:13px;padding-block:24px 100px}
+.bar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:500px;margin:auto;background:#10272e;color:#fff;border-radius:99px;padding:8px 8px 8px 8px;padding-inline-start:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar button{background:var(--gold);color:#10272e}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav><div class="logo">کالا<b>هوم</b></div><span>خانه و آشپزخانه</span></nav>
+<h1>آشپزخانه‌ای که<br><b>دوستش دارید</b></h1>
+<p>لوازم برقی کوچک و وسایل آشپزخانه، با ارسال به درِ خانه.</p>
+<a class="cta" href="#shop">دیدن محصولات</a>
+</div></header>
+<main class="wrap">
+<h2 id="shop">محصولات</h2>
+<div class="chips"><button class="on" data-f="">همه</button><button data-f="برقی">برقی</button><button data-f="آشپزخانه">آشپزخانه</button></div>
+<div class="grid">
+<article class="item" data-c="برقی"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 40h44l6 52H32z"/><path d="M84 50c22 0 22 28 3 30M36 52L18 42l16 28M50 40c0-12 20-12 20 0"/></svg></div><h3>کتری برقی استیل</h3><p>۱٬۸۵۰٬۰۰۰ تومان</p><button data-p="1850000">افزودن به سبد</button></article>
+<article class="item" data-c="برقی"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 18h60v20H30zM36 38v60M30 98h60v8H30zM52 38v10h16V38M48 66h26v18c0 14-26 14-26 0zM74 70c10 0 10 12 0 12"/></svg></div><h3>اسپرسوساز خانگی</h3><p>۸٬۹۰۰٬۰۰۰ تومان</p><button data-p="8900000">افزودن به سبد</button></article>
+<article class="item" data-c="برقی"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 18h44l-6 58H44zM40 76h40l6 30H34zM52 14h16M82 30c14 2 12 28-3 30"/><circle cx="60" cy="92" r="5"/></svg></div><h3>مخلوط‌کن پرقدرت</h3><p>۳٬۴۰۰٬۰۰۰ تومان</p><button data-p="3400000">افزودن به سبد</button></article>
+<article class="item" data-c="آشپزخانه"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M24 52h72v34c0 10-8 16-18 16H42c-10 0-18-6-18-16zM20 52h80M24 62H12M96 62h12M52 52c0-14 16-14 16 0"/></svg></div><h3>قابلمهٔ چدنی</h3><p>۲٬۷۰۰٬۰۰۰ تومان</p><button data-p="2700000">افزودن به سبد</button></article>
+<article class="item" data-c="آشپزخانه"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M16 60h64c0 22-10 32-32 32S16 82 16 60zM80 64l32-12M36 46c-6-8 6-10 0-20M56 46c-6-8 6-10 0-20"/></svg></div><h3>تابهٔ نچسب</h3><p>۹۸۰٬۰۰۰ تومان</p><button data-p="980000">افزودن به سبد</button></article>
+<article class="item" data-c="برقی"><div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 56c0-24 76-24 76 0v42H22zM40 38V24h40v14M98 62h10M34 98v8M86 98v8"/><circle cx="40" cy="80" r="6"/></svg></div><h3>توستر دو خانه</h3><p>۲٬۲۰۰٬۰۰۰ تومان</p><button data-p="2200000">افزودن به سبد</button></article>
+</div>
+<h2>چرا کالاهوم؟</h2>
+<div class="why"><div>انتخاب آسان از روی گوشی</div><div>ارسال برای خریدار</div><div>راهنمایی پیش از خرید</div></div>
+<footer>محصولات و قیمت‌ها نمونه هستند. ثبت سفارش هنوز فعال نیست.</footer>
+</main>
+<div class="bar"><span id="sum">سبد خالی است</span><button id="order">ثبت سفارش</button></div>
+<script>
+let n=0,t=0;
+const fa=x=>x.toLocaleString("fa-IR"),sum=document.getElementById("sum");
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+if(b.dataset.p){n++;t+=+b.dataset.p;sum.textContent=fa(n)+" کالا · "+fa(t)+" تومان"}
+else if("f" in b.dataset){document.querySelectorAll(".chips button").forEach(c=>c.classList.toggle("on",c===b));document.querySelectorAll(".item").forEach(i=>i.hidden=!!b.dataset.f&&i.dataset.c!==b.dataset.f)}
+else if(b.id==="order")sum.textContent="ثبت سفارش هنوز فعال نیست";
+});
+</script>
+</body>
+</html>
