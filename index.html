@@ -7,12 +7,12 @@
 <meta name="description" content="فروشگاه لوازم آشپزخانه و لوازم برقی کوچک کالاهوم">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
 <style>
-  :root{--bg:#f7f0f1;--card:#fff;--ink:#2b1218;--muted:#7a5d63;--deep:#5a1a2b;--gold:#e8b4a0}
+:root{--bg:#f7f0f1;--card:#fff;--ink:#2b1218;--muted:#7a5d63;--deep:#5a1a2b;--gold:#e8b4a0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
 .wrap{max-width:860px;margin:auto;padding-left:16px;padding-right:16px}
-.top{background:radial-gradient(circle at 15% 85%,#1d6573,var(--deep) 60%);color:#fff;border-radius:0 0 36px 36px;padding-block:calc(env(safe-area-inset-top,0px) + 16px) 36px}
+.top{background:radial-gradient(circle at 15% 85%,#8a2f47,var(--deep) 60%);color:#fff;border-radius:0 0 36px 36px;padding-block:calc(env(safe-area-inset-top,0px) + 16px) 36px}
 nav{display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:22px;font-weight:800}
 .logo b,h1 b{color:var(--gold)}
@@ -27,15 +27,27 @@ button{font:inherit;font-weight:600;border:0;border-radius:99px;padding:6px 14px
 .item{background:var(--card);border-radius:22px;padding:10px;display:flex;flex-direction:column;box-shadow:0 8px 24px #10272e14}
 .item[hidden]{display:none}
 .pic{background:linear-gradient(160deg,#f7ead8,#dfeaec);border-radius:16px;padding:14px}
-.pic svg{display:block;width:100%;height:100px;fill:none;stroke:#0f3d47;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pic svg{display:block;width:100%;height:100px;fill:none;stroke:#5a1a2b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 h3{font-size:15px;margin:10px 4px 0}
 .item p{margin:0 4px 10px;color:var(--muted);font-size:14px}
 .item button{margin-top:auto}
 .why{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .why div{border:1px solid #c5d3d6;border-radius:18px;padding:12px 16px}
 footer{color:var(--muted);font-size:13px;padding-block:24px 100px}
-.bar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:500px;margin:auto;background:#10272e;color:#fff;border-radius:99px;padding:8px 8px 8px 8px;padding-inline-start:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:500px;margin:auto;background:#2b1218;color:#fff;border-radius:99px;padding:8px 8px 8px 8px;padding-inline-start:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .bar button{background:var(--gold);color:#10272e}
+#openCart{background:none;color:#fff;padding:6px 0;text-align:start;flex:1}
+dialog{width:100%;max-width:520px;max-height:90dvh;margin:auto auto 0;border:0;border-radius:24px 24px 0 0;padding:16px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.head{display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;gap:10px;background:var(--card);border-radius:16px;padding:10px;margin-bottom:8px}
+.row svg{width:56px;height:56px;fill:none;stroke:var(--deep);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.info{flex:1;min-width:0}
+.qty{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qty button{min-width:34px;padding:2px 10px}
+.total{display:flex;justify-content:space-between;font-weight:800;margin:12px 0}
+input,textarea{width:100%;font:inherit;font-size:16px;border:1px solid #d9c3c8;border-radius:12px;padding:8px 12px;margin-bottom:8px;background:var(--card);color:var(--ink)}
+.wide{width:100%;padding:10px}
 </style>
 </head>
 <body>
@@ -60,16 +72,59 @@ footer{color:var(--muted);font-size:13px;padding-block:24px 100px}
 <div class="why"><div>انتخاب آسان از روی گوشی</div><div>ارسال برای خریدار</div><div>راهنمایی پیش از خرید</div></div>
 <footer>محصولات و قیمت‌ها نمونه هستند. ثبت سفارش هنوز فعال نیست.</footer>
 </main>
-<div class="bar"><span id="sum">سبد خالی است</span><button id="order">ثبت سفارش</button></div>
+<div class="bar"><button id="openCart"><span id="sum">سبد خالی است</span></button><button id="order">مشاهدهٔ سبد</button></div>
+<dialog id="cart">
+<div class="head"><h2>سبد خرید</h2><button id="close">بستن</button></div>
+<div id="list"></div>
+<div class="total"><span>جمع کالاها</span><span id="total"></span></div>
+<p>هزینهٔ ارسال جداگانه هماهنگ می‌شود.</p>
+<form id="form">
+<input id="name" placeholder="نام و نام خانوادگی" required>
+<input id="phone" type="tel" placeholder="شمارهٔ موبایل" required>
+<input id="city" placeholder="شهر" required>
+<textarea id="address" rows="2" placeholder="نشانی کامل" required></textarea>
+<textarea id="note" rows="2" placeholder="توضیحات (اختیاری)"></textarea>
+<button class="wide">ساخت خلاصهٔ سفارش</button>
+</form>
+<div id="result" hidden>
+<p><b>سفارش هنوز ارسال نشده است.</b> متن زیر را کپی کنید و برای فروشگاه بفرستید.</p>
+<textarea id="text" rows="10" readonly></textarea>
+<button class="wide" id="copy">کپی متن سفارش</button>
+</div>
+</dialog>
 <script>
-let n=0,t=0;
-const fa=x=>x.toLocaleString("fa-IR"),sum=document.getElementById("sum");
+const $=id=>document.getElementById(id),fa=x=>x.toLocaleString("fa-IR");
+const products={};
+document.querySelectorAll(".item").forEach(el=>{const n=el.querySelector("h3").textContent;const b=el.querySelector("button");b.dataset.n=n;products[n]={price:+b.dataset.p,icon:el.querySelector("svg").outerHTML}});
+let cart={};
+try{const saved=JSON.parse(localStorage.getItem("cart"))||{};for(const n in saved)if(products[n])cart[n]=saved[n]}catch(e){}
+function draw(){
+let count=0,total=0,html="";
+for(const n in cart){const q=cart[n],p=products[n];count+=q;total+=q*p.price;
+html+=`<div class="row">${p.icon}<div class="info"><b>${n}</b><br><small>قیمت واحد: ${fa(p.price)} تومان</small><br><small>جمع: ${fa(q*p.price)} تومان</small><div class="qty"><button data-q="1" data-k="${n}">+</button><span>${fa(q)}</span><button data-q="-1" data-k="${n}">−</button><button data-q="0" data-k="${n}">حذف</button></div></div></div>`}
+$("list").innerHTML=html||"<p>سبد شما خالی است.</p>";
+$("total").textContent=fa(total)+" تومان";
+$("sum").textContent=count?fa(count)+" کالا · "+fa(total)+" تومان":"سبد خالی است";
+$("form").hidden=!count;$("result").hidden=true;
+try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}
+}
 document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b)return;
-if(b.dataset.p){n++;t+=+b.dataset.p;sum.textContent=fa(n)+" کالا · "+fa(t)+" تومان"}
-else if("f" in b.dataset){document.querySelectorAll(".chips button").forEach(c=>c.classList.toggle("on",c===b));document.querySelectorAll(".item").forEach(i=>i.hidden=!!b.dataset.f&&i.dataset.c!==b.dataset.f)}
-else if(b.id==="order")sum.textContent="ثبت سفارش هنوز فعال نیست";
+const d=b.dataset;
+if(d.n){cart[d.n]=(cart[d.n]||0)+1;draw()}
+else if(d.q){d.q==="0"?delete cart[d.k]:cart[d.k]+=+d.q;if(!cart[d.k])delete cart[d.k];draw()}
+else if("f" in d){document.querySelectorAll(".chips button").forEach(c=>c.classList.toggle("on",c===b));document.querySelectorAll(".item").forEach(i=>i.hidden=!!d.f&&i.dataset.c!==d.f)}
+else if(b.id==="openCart"||b.id==="order")$("cart").showModal();
+else if(b.id==="close")$("cart").close();
+else if(b.id==="copy"){$("text").select();navigator.clipboard.writeText($("text").value).then(()=>b.textContent="کپی شد").catch(()=>b.textContent="متن را دستی کپی کنید")}
 });
+$("form").addEventListener("submit",e=>{
+e.preventDefault();
+const lines=Object.keys(cart).map(n=>`${n} × ${fa(cart[n])} = ${fa(cart[n]*products[n].price)} تومان`);
+$("text").value=["سفارش از کالاهوم",...lines,"جمع: "+$("total").textContent,"نام: "+$("name").value,"موبایل: "+$("phone").value,"شهر: "+$("city").value,"نشانی: "+$("address").value,"توضیحات: "+$("note").value].join("\n");
+$("copy").textContent="کپی متن سفارش";$("result").hidden=false;$("result").scrollIntoView();
+});
+draw();
 </script>
 </body>
 </html>
